@@ -43,7 +43,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version-file: .nvmrc }
@@ -70,7 +70,7 @@ jobs:
       PUBLISH: ${{ inputs.publish }}
       REPO: ${{ github.repository }}
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { ref: '${{ inputs.sha }}', persist-credentials: false }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version-file: .nvmrc, cache: npm }
@@ -101,7 +101,7 @@ jobs:
           $T image --format json --output /out/trivy-report.json --scanners vuln,secret,misconfig --no-progress frontdesk-app:local
           $T image --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress frontdesk-app:local
           $T image --format cyclonedx --output /out/sbom-image.cdx.json --no-progress frontdesk-app:local
-      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: inputs.publish
         with: { cosign-release: v3.1.4 }
       - name: Publish the tested image; verify the registry copy is the tested artifact
